@@ -1,6 +1,6 @@
 export const siteNavigation = {
   headerLinks: {
-    logo: [{ name: "VANGULAR", href: "/" }],
+    logo: [{ name: "VANGULAR", href: "/home" }],
     mainNav: [
       { name: "Home", href: "/home" },
       { name: "Shop", href: "/shop" },

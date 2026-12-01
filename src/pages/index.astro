@@ -1,7 +1,5 @@
 ---
 import PortalLayout from "../layouts/PortalLayout.astro";
-import blinkingEyeVideo from "../assets/videos/blinking_eye.mp4";
-// import blinkingEyeWebm from "../assets/videos/blinking_eye.webm";
 
 import { Image } from "astro:assets";
 import eyeImage from "../assets/images/web/logo-eyewhites.png";
@@ -18,27 +16,26 @@ const description =
   description={description}
 >
   <main class="portal">
-    <a href="/home" class="overlay-image">
-      <Image
-        src={eyeImage}
-        alt="Large eye illustration"
-        class="eye-background"
-        loading="eager"
-        fetchpriority="high"
-        widths={[400, 800, 1200]}
-        sizes="70dvw"
-        data-img-fade
-      />
-      <!-- <video
-        autoplay
-        loop
-        muted
-        playsinline
-        width="1500"
-        height="844"
-        class="portal-video"
-      >        <source src={blinkingEyeVideo} type="video/mp4" />
-      </video> -->
+    <a href="/home" class="overlay-image" data-umami-event="portal-enter">
+      <span class="portal-shell">
+        <span class="portal-eye-wrap">
+          <Image
+            src={eyeImage}
+            alt=""
+            class="eye-background"
+            loading="eager"
+            fetchpriority="high"
+            widths={[400, 800, 1200]}
+            sizes="70dvw"
+            data-img-fade
+          />
+        </span>
+        <span class="portal-cta">
+          Enter the studio
+          <span class="portal-arrow" aria-hidden="true">→</span>
+        </span>
+        <span class="portal-hint" aria-hidden="true">Vangular awaits...</span>
+      </span>
     </a>
   </main>
 </PortalLayout>

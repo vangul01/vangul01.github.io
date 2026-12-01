@@ -24,6 +24,18 @@
   status = 200
 
 [[redirects]]
+  from = '/np/x.js'
+  to = 'https://cloud.umami.is/script.js'
+  status = 200
+  force = true
+
+[[redirects]]
+  from = '/np/api/send'
+  to = 'https://gateway.umami.is/api/send'
+  status = 200
+  force = true
+
+[[redirects]]
   from = '/merch'
   to = '/shop'
   status = 301

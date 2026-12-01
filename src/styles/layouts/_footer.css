@@ -73,10 +73,6 @@
   max-width: 100%;
   margin-inline: auto;
   padding: var(--spacing-clamp-md);
-  border: 2px solid var(--color-brand-accent);
-  outline: 2px solid var(--color-brand-accent);
-  outline-offset: 4px;
-  background: rgb(253 204 255 / 5%);
   text-align: center;
 }
 

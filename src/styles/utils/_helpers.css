@@ -41,3 +41,20 @@
   border: var(--border-primary);
   border-radius: var(--border-radius-md);
 }
+
+.frame-primary {
+  border: var(--border-primary);
+  box-shadow: var(--frame-shadow-primary);
+}
+
+.frame-secondary {
+  border: 2px solid var(--color-border-accent);
+  outline: 2px solid var(--color-border-accent);
+  outline-offset: 4px;
+  background: rgb(253 204 255 / 5%);
+}
+
+.frame-tertiary {
+  border: 1px solid var(--color-border-accent-soft);
+  box-shadow: var(--frame-shadow-tertiary);
+}

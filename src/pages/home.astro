@@ -59,7 +59,7 @@ const description =
     </section>
 
     <section class="section">
-      <div class="container grid-responsive">
+      <div class="container grid-responsive frame-tertiary">
         <div
           class:list={[
             "image-container",
@@ -96,14 +96,18 @@ const description =
           </p>
           <br />
           <div class="button-group">
-            <a href="/shop" class="button button-secondary">
+            <a
+              href="/shop"
+              class="button button-secondary"
+              data-umami-event="home-shop-art"
+            >
               <span class="button-label">Shop Art</span>
             </a>
           </div>
         </div>
       </div>
 
-      <div class="container grid-responsive reverse-layout">
+      <div class="container grid-responsive reverse-layout frame-tertiary">
         <div class="image-container image-container--bottom img-skeleton">
           <Image
             src={aboutMe}
@@ -124,14 +128,18 @@ const description =
           </p>
           <br />
           <div class="button-group">
-            <a href="/about" class="button button-secondary">
+            <a
+              href="/about"
+              class="button button-secondary"
+              data-umami-event="home-about"
+            >
               <span class="button-label">Learn More</span>
             </a>
           </div>
         </div>
       </div>
 
-      <div class="container grid-responsive">
+      <div class="container grid-responsive frame-tertiary">
         <div
           class:list={[
             "image-container",
@@ -169,7 +177,11 @@ const description =
           </p>
           <br />
           <div class="button-group">
-            <a href="/info/contact" class="button button-secondary">
+            <a
+              href="/info/contact"
+              class="button button-secondary"
+              data-umami-event="home-collab-contact"
+            >
               <span class="button-label">Collaborate</span>
             </a>
           </div>

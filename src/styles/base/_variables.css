@@ -83,9 +83,15 @@
   --color-border-light: var(--color-gray-300);
   --color-border-medium: var(--color-gray-500);
   --color-border-dark: var(--color-gray-700);
+  --color-border-accent: var(--color-brand-accent);
+  --color-border-accent-soft: rgb(253 204 255 / 28%);
   --border-primary: 0.25rem solid var(--color-border-dark);
   --border-secondary: 0.125rem solid var(--color-border-medium);
   --border-tertiary: 0.0825rem solid var(--color-border-light);
+  --frame-shadow-primary:
+    inset 0 0 0 2px rgb(253 204 255 / 22%), 0 0 0 1px rgb(253 204 255 / 18%);
+  --frame-shadow-tertiary:
+    inset 0 0 0 1px rgb(253 204 255 / 10%), 0 0 0 3px rgb(253 204 255 / 8%);
 
   /* ------------------- Typography ------------------ */
   --font-primary: "Archivo Black", sans-serif;

@@ -53,6 +53,8 @@ SANITY_DATASET="development"
 PUBLIC_STRIPE_KEY="pk_test_..."
 PUBLIC_UMAMI_WEBSITE_ID="your_umami_website_id"
 # PUBLIC_UMAMI_SCRIPT_URL="https://cloud.umami.is/script.js"
+# PUBLIC_UMAMI_HOST_URL="https://www.vangular.com/np"
+# PUBLIC_UMAMI_DOMAINS="www.vangular.com,vangular.com"
 STRIPE_KEY="sk_test_..."
 STRIPE_CHECKOUT_WEBHOOK_SECRET="whsec_..."
 STRIPE_PRODUCT_WEBHOOK_SECRET="whsec_..."
@@ -380,27 +382,36 @@ Merge order: `dev -> testing -> staging -> main`. Deploy Previews are not used.
 
 ### Per-context Netlify values
 
-| Variable                         | production (`main`)        | testing                                               | staging                                               |
-| -------------------------------- | -------------------------- | ----------------------------------------------------- | ----------------------------------------------------- |
-| `SITE_URL`                       | `https://www.vangular.com` | `https://testing--voluble-mermaid-026727.netlify.app` | `https://staging--voluble-mermaid-026727.netlify.app` |
-| `PUBLIC_SANITY_PROJECT_ID`       | project id                 | project id                                            | project id                                            |
-| `SANITY_DATASET`                 | `production`               | `development`                                         | `production`                                          |
-| `PUBLIC_STRIPE_KEY`              | `pk_live`                  | `pk_test`                                             | `pk_live`                                             |
-| `STRIPE_KEY`                     | live `sk_live`             | test `sk_test`                                        | restricted live `rk_live`                             |
-| `NETLIFY_BUILD_HOOK`             | live value                 | testing branch hook                                   | unset                                                 |
-| `SANITY_WRITE_TOKEN`             | live value                 | test value                                            | unset                                                 |
-| `STRIPE_PRODUCT_WEBHOOK_SECRET`  | live value                 | test value                                            | unset                                                 |
-| `STRIPE_CHECKOUT_WEBHOOK_SECRET` | live value                 | test value                                            | unset                                                 |
-| `SECRET_SANITY_WEBHOOK_KEY`      | live value                 | test value                                            | unset                                                 |
-| `SECRET_CATALOG_KEY`             | value                      | value                                                 | unset                                                 |
-| `SANITY_REBUILD_ON_PUBLISH`      | unset                      | unset                                                 | unset                                                 |
-| `CHECKOUT_DISABLED`              | `true` until launch        | unset                                                 | `true`                                                |
+| Variable                         | production (`main`)                | testing                                               | staging                                               |
+| -------------------------------- | ---------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- |
+| `SITE_URL`                       | `https://www.vangular.com`         | `https://testing--voluble-mermaid-026727.netlify.app` | `https://staging--voluble-mermaid-026727.netlify.app` |
+| `PUBLIC_SANITY_PROJECT_ID`       | project id                         | project id                                            | project id                                            |
+| `SANITY_DATASET`                 | `production`                       | `development`                                         | `production`                                          |
+| `PUBLIC_STRIPE_KEY`              | `pk_live`                          | `pk_test`                                             | `pk_live`                                             |
+| `PUBLIC_UMAMI_WEBSITE_ID`        | production id                      | unset                                                 | unset                                                 |
+| `PUBLIC_UMAMI_SCRIPT_URL`        | `/np/x.js`                         | unset                                                 | unset                                                 |
+| `PUBLIC_UMAMI_HOST_URL`          | `https://www.vangular.com/np`      | unset                                                 | unset                                                 |
+| `PUBLIC_UMAMI_DOMAINS`           | unset (default production domains) | unset                                                 | unset                                                 |
+| `STRIPE_KEY`                     | live `sk_live`                     | test `sk_test`                                        | restricted live `rk_live`                             |
+| `NETLIFY_BUILD_HOOK`             | live value                         | testing branch hook                                   | unset                                                 |
+| `SANITY_WRITE_TOKEN`             | live value                         | test value                                            | unset                                                 |
+| `STRIPE_PRODUCT_WEBHOOK_SECRET`  | live value                         | test value                                            | unset                                                 |
+| `STRIPE_CHECKOUT_WEBHOOK_SECRET` | live value                         | test value                                            | unset                                                 |
+| `SECRET_SANITY_WEBHOOK_KEY`      | live value                         | test value                                            | unset                                                 |
+| `SECRET_CATALOG_KEY`             | value                              | value                                                 | unset                                                 |
+| `SANITY_REBUILD_ON_PUBLISH`      | unset                              | unset                                                 | unset                                                 |
+| `CHECKOUT_DISABLED`              | `true` until launch                | unset                                                 | `true`                                                |
 
-Shipping-rate, Brevo, and Umami analytics values stay per context as
-configured.
+Shipping-rate and Brevo values stay per context as configured.
 
 Config notes:
 
+- Umami runs only on production domains. Set `PUBLIC_UMAMI_WEBSITE_ID`,
+  `PUBLIC_UMAMI_SCRIPT_URL=/np/x.js`, and
+  `PUBLIC_UMAMI_HOST_URL=https://www.vangular.com/np` in production Netlify env
+  only; leave them unset in testing/staging. `PUBLIC_UMAMI_DOMAINS` defaults to
+  `www.vangular.com,vangular.com` as an extra guard. The `/np/x.js` and
+  `/np/api/send` rewrites proxy Umami through the production origin.
 - `SITE_URL` is `https://` and has no trailing slash in every deployed context.
   Local development is `http://localhost:8888`.
 - `staging` is intentionally browse-only: the restricted live key cannot create

@@ -1,3 +1,5 @@
+import { trackEvent } from "./analytics.js";
+
 // Separate contact form initialization
 export function initContactForm() {
   // Contact form handler
@@ -30,6 +32,7 @@ export function initContactForm() {
             json.message || "Message failed to send. Please try again.",
           );
         contactMsg.textContent = "Message sent!";
+        trackEvent("contact-send");
         console.log("Contact form response:", json.message);
         contactForm.reset();
       } catch (error) {
@@ -71,8 +74,8 @@ export function initNewsletterForm() {
         const data = await response.json();
         if (!response.ok)
           throw new Error(data.message || "Failed to subscribe");
-        newsletterMsg.textContent =
-          data.message || "Subscription successful!";
+        newsletterMsg.textContent = data.message || "Subscription successful!";
+        trackEvent("newsletter-subscribe");
         console.log("Newsletter subscription response:", data.message);
         newsletterForm.reset();
       } catch (error) {

@@ -23,6 +23,7 @@ Checkout page
 */
 
 import { MAX_QUANTITY, MIN_QUANTITY } from "../lib/commerce-config";
+import { trackEvent } from "./analytics.js";
 import { updateCartCount } from "./cart/cart.js";
 import { addToCart } from "./cart/cart-storage.js";
 import { initNav } from "./nav.js";
@@ -91,6 +92,10 @@ if (typeof document !== "undefined") {
         };
 
         addToCart(product);
+        trackEvent("add-to-cart", {
+          product: product.productUrl || product.productId,
+          quantity,
+        });
 
         const label = this.querySelector(".button-label");
         const feedback = document.querySelector("[data-product-feedback]");

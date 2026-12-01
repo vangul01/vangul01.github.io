@@ -10,6 +10,7 @@ import {
   saveCart,
   calculateTotals,
 } from "../scripts/cart/cart-storage";
+import { trackEvent } from "../scripts/analytics.js";
 import { handleCheckout } from "../scripts/cart/checkout.js";
 import { getStripePrices } from "../lib/stripe-client.ts";
 import "../styles/global.css";
@@ -130,6 +131,7 @@ export default function CartIsland({
         return;
       }
 
+      trackEvent("checkout-started", { items: available.length });
       const result = await handleCheckout(available);
       if (!result.ok) {
         setNotice(

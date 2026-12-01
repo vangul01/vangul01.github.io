@@ -25,6 +25,17 @@ const font =
   "https://fonts.googleapis.com/css2?family=Archivo+Black&family=Jost:wght@400;500;600;700&display=swap";
 const fontAwesome =
   "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css";
+const umamiWebsiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
+const umamiScriptUrl =
+  import.meta.env.PUBLIC_UMAMI_SCRIPT_URL || "https://cloud.umami.is/script.js";
+const umamiHostUrl = import.meta.env.PUBLIC_UMAMI_HOST_URL;
+const umamiDomains =
+  import.meta.env.PUBLIC_UMAMI_DOMAINS || "www.vangular.com,vangular.com";
+const umamiAttrs = {
+  "data-website-id": umamiWebsiteId,
+  ...(umamiHostUrl ? { "data-host-url": umamiHostUrl } : {}),
+  "data-domains": umamiDomains,
+};
 ---
 
 <head>
@@ -103,16 +114,8 @@ const fontAwesome =
   <title>{pageTitle}</title>
 
   {
-    import.meta.env.PUBLIC_UMAMI_WEBSITE_ID && (
-      <script
-        is:inline
-        defer
-        src={
-          import.meta.env.PUBLIC_UMAMI_SCRIPT_URL ||
-          "https://cloud.umami.is/script.js"
-        }
-        data-website-id={import.meta.env.PUBLIC_UMAMI_WEBSITE_ID}
-      />
+    umamiWebsiteId && (
+      <script is:inline defer src={umamiScriptUrl} {...umamiAttrs} />
     )
   }
 </head>

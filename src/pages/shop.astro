@@ -28,9 +28,11 @@ const description =
                 class="shop-card is-loading"
                 data-product-id={product._id}
                 data-shop-card
+                data-umami-event="product-open"
+                data-umami-event-product={product.slug}
                 aria-busy="true"
               >
-                <div class="shop-card-image img-skeleton">
+                <div class="shop-card-image img-skeleton frame-primary">
                   <img
                     src={
                       product.images?.[0]
