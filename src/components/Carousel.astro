@@ -14,6 +14,8 @@ interface Props {
   interval?: number;
   fallback?: string;
   imageFallback?: string;
+  variant?: "fade" | "peek";
+  autoplay?: boolean;
 }
 
 const {
@@ -22,23 +24,28 @@ const {
   interval = 5000,
   fallback = "",
   imageFallback = fallback,
+  variant = "fade",
+  autoplay = false,
 } = Astro.props;
 const slides = items.filter((item) => item.image);
+const isPeek = variant === "peek";
 ---
 
 {
   slides.length > 0 && (
     <div
-      class="carousel"
+      class:list={["carousel", isPeek && "carousel--peek"]}
       data-carousel-id={id}
+      data-carousel-variant={variant}
       data-interval={interval}
+      data-autoplay={autoplay ? "true" : "false"}
       data-slides={slides.length}
       data-status-pending
     >
       <div class="carousel-track">
         {slides.map((item, i) => (
           <div
-            class={`carousel-slide${i === 0 ? " active" : ""}`}
+            class={`carousel-slide${!isPeek && i === 0 ? " active" : ""}`}
             data-index={i}
             data-product-id={item.productId}
           >
@@ -75,10 +82,14 @@ const slides = items.filter((item) => item.image);
             class="carousel-btn carousel-prev"
             aria-label="Previous slide"
           >
-            ‹
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M15.5 5.5 9 12l6.5 6.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+            </svg>
           </button>
           <button class="carousel-btn carousel-next" aria-label="Next slide">
-            ›
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M8.5 5.5 15 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+            </svg>
           </button>
           <div class="carousel-dots" role="tablist" aria-label="Slides">
             {slides.map((_, i) => (

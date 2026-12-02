@@ -44,17 +44,17 @@
 .portal-eye-wrap::before {
   content: "";
   position: absolute;
-  inset: -12% -8%;
+  inset: -14% -10%;
   z-index: -1;
   border-radius: 50%;
   background: radial-gradient(
     ellipse at center,
-    rgb(253 204 255 / 38%) 0%,
-    rgb(253 204 255 / 20%) 48%,
-    rgb(253 204 255 / 0%) 78%
+    rgb(253 204 255 / 62%) 0%,
+    rgb(253 204 255 / 34%) 45%,
+    rgb(253 204 255 / 0%) 74%
   );
-  filter: blur(18px);
-  opacity: 0.55;
+  filter: blur(20px);
+  opacity: 0.7;
   transform: scale(0.96);
   animation: portal-glow-pulse 5s ease-in-out infinite;
   pointer-events: none;
@@ -162,13 +162,13 @@
 @keyframes portal-glow-pulse {
   0%,
   100% {
-    opacity: 0.42;
+    opacity: 0.58;
     transform: scale(0.96);
   }
 
   50% {
-    opacity: 0.72;
-    transform: scale(1.02);
+    opacity: 0.92;
+    transform: scale(1.03);
   }
 }
 

@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 import { Image } from "astro:assets";
-import { getFeaturedProducts, getCollabs } from "../lib/sanity-client.ts";
+import { getAllProducts, getCollabs } from "../lib/sanity-client.ts";
 import Carousel from "../components/Carousel.astro";
 
 import aboutMe from "../assets/images/web/about-home.png";
@@ -10,18 +10,21 @@ import logoFallback from "../assets/images/web/logo-fallback.png";
 import collabFallback from "../assets/images/web/dreams.png";
 import footerImage from "../assets/images/web/hero-image.png";
 
-// Fetch featured products from Sanity
-const featuredProducts = await getFeaturedProducts();
+const products = await getAllProducts();
 const collabs = await getCollabs();
 
-const featuredSlides = featuredProducts
-  .filter((p) => p.images?.[0])
-  .map((p) => ({
-    productId: p._id,
-    image: p.images[0],
-    title: p.name,
-    link: `/products/${p.slug}`,
-  }));
+const toProductSlides = (items: typeof products) =>
+  items
+    .filter((p) => p.images?.[0])
+    .map((p) => ({
+      productId: p._id,
+      image: p.images[0],
+      title: p.name,
+      link: `/products/${p.slug}`,
+    }));
+
+const newArrivalSlides = toProductSlides(products.slice(0, 6));
+const allArtworkSlides = toProductSlides([...products].reverse());
 
 const collabSlides = collabs
   .filter((c) => c.images?.[0])
@@ -59,83 +62,79 @@ const description =
     </section>
 
     <section class="section">
-      <div class="container grid-responsive frame-tertiary">
-        <div
-          class:list={[
-            "image-container",
-            featuredSlides.length === 0 && "img-skeleton",
-          ]}
-        >
+      <div
+        class="container column flex-center frame-tertiary home-content-section"
+      >
+        <h3>New Arrivals</h3>
+        <div class="home-carousel-wrap">
           {
-            featuredSlides.length > 0 ? (
+            newArrivalSlides.length > 0 ? (
               <Carousel
-                items={featuredSlides}
-                id="featured-art"
+                items={newArrivalSlides}
+                id="new-arrivals"
+                variant="peek"
                 fallback={logoFallback.src}
               />
             ) : (
-              <Image
-                src={logoFallback}
-                alt="Featured Artwork"
-                widths={[400, 600, 800]}
-                sizes="(max-width: 768px) 100vw, 50vw"
-                data-fallback={logoFallback.src}
-                data-img-fade
-              />
+              <div class="image-container img-skeleton">
+                <Image
+                  src={logoFallback}
+                  alt="New arrivals artwork"
+                  widths={[400, 600, 800]}
+                  sizes="(max-width: 768px) 100vw, 70vw"
+                  data-fallback={logoFallback.src}
+                  data-img-fade
+                />
+              </div>
             )
           }
         </div>
-
-        <div class="text-container">
-          <h3>Featured Artwork</h3>
-          <br />
-          <p>
-            Take a look at some of my featured artwork! I get inspiration from
-            nature and the world around me. I hope you find something that
-            inspires you too!
-          </p>
-          <br />
-          <div class="button-group">
-            <a
-              href="/shop"
-              class="button button-secondary"
-              data-umami-event="home-shop-art"
-            >
-              <span class="button-label">Shop Art</span>
-            </a>
-          </div>
+        <div class="button-group">
+          <a
+            href="/shop"
+            class="button button-secondary"
+            data-umami-event="home-new-arrivals"
+          >
+            <span class="button-label">Shop New Art</span>
+          </a>
         </div>
       </div>
 
-      <div class="container grid-responsive reverse-layout frame-tertiary">
-        <div class="image-container image-container--bottom img-skeleton">
-          <Image
-            src={aboutMe}
-            alt="Image of the artist VANGULAR aka Valerie Angulo"
-            widths={[400, 600, 800]}
-            sizes="(max-width: 768px) 100vw, 50vw"
-            data-fallback={logoFallback.src}
-            data-img-fade
-          />
+      <div
+        class="container column flex-center frame-tertiary home-content-section"
+      >
+        <h3>All Artwork</h3>
+        <div class="home-carousel-wrap">
+          {
+            allArtworkSlides.length > 0 ? (
+              <Carousel
+                items={allArtworkSlides}
+                id="all-artwork"
+                variant="peek"
+                fallback={logoFallback.src}
+              />
+            ) : (
+              <div class="image-container img-skeleton">
+                <Image
+                  src={logoFallback}
+                  alt="All artwork"
+                  widths={[400, 600, 800]}
+                  sizes="(max-width: 768px) 100vw, 70vw"
+                  data-fallback={logoFallback.src}
+                  data-img-fade
+                />
+              </div>
+            )
+          }
         </div>
-
-        <div class="text-container">
-          <h3>About Vangular</h3>
-          <br />
-          <p>
-            Hey I'm Val and welcome to Vangular! This is my online studio space,
-            check out my story below :)
-          </p>
-          <br />
-          <div class="button-group">
-            <a
-              href="/about"
-              class="button button-secondary"
-              data-umami-event="home-about"
-            >
-              <span class="button-label">Learn More</span>
-            </a>
-          </div>
+        <div class="button-group">
+          <a
+            href="/shop"
+            class="button button-secondary"
+            data-umami-event="home-all-artwork"
+          >
+            <span class="button-label">Shop All Art</span>
+          </a>
         </div>
       </div>
 
@@ -157,7 +156,7 @@ const description =
             ) : (
               <Image
                 src={collabFallback}
-                alt="EmmaLee Collaboration"
+                alt="Collaboration artwork"
                 widths={[400, 600, 800]}
                 sizes="(max-width: 768px) 100vw, 50vw"
                 data-fallback={logoFallback.src}
@@ -168,21 +167,44 @@ const description =
         </div>
 
         <div class="text-container">
-          <h3>Collabs & Commissions</h3>
-          <br />
+          <h3>Gallery &amp; Collabs</h3>
           <p>
-            I believe that collaborations are a powerful way to connect and
-            create together. If you're interested in collaborating, please reach
-            out!
+            One-of-a-kind pieces, collaborations, and commissions for small
+            businesses and artists.
           </p>
-          <br />
           <div class="button-group">
             <a
-              href="/info/contact"
+              href="/collabs"
               class="button button-secondary"
-              data-umami-event="home-collab-contact"
+              data-umami-event="home-collabs"
             >
-              <span class="button-label">Collaborate</span>
+              <span class="button-label">View Gallery</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container grid-responsive reverse-layout frame-tertiary">
+        <div class="image-container image-container--bottom img-skeleton">
+          <Image
+            src={aboutMe}
+            alt="Image of the artist VANGULAR aka Valerie Angulo"
+            widths={[400, 600, 800]}
+            sizes="(max-width: 768px) 100vw, 50vw"
+            data-fallback={logoFallback.src}
+            data-img-fade
+          />
+        </div>
+
+        <div class="text-container">
+          <h3>About Vangular</h3>
+          <div class="button-group">
+            <a
+              href="/about"
+              class="button button-secondary"
+              data-umami-event="home-about"
+            >
+              <span class="button-label">Learn More</span>
             </a>
           </div>
         </div>

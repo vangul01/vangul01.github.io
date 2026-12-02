@@ -15,34 +15,32 @@ const optimizedPlantie = await getImage({ src: plantieFooter, widths: [1600] });
   class="footer"
   style={`--footer-bg-url: url("${optimizedPlantie.src}");`}
 >
-  <!-- Row 2: Newsletter -->
   <div class="container clear">
-    <div class="footer-feature frame-secondary">
-      <h2>Stay Updated!</h2>
-      <NewsletterForm />
-    </div>
-  </div>
+    <div class="footer-features">
+      <div class="footer-feature frame-secondary">
+        <h2>Stay Updated!</h2>
+        <NewsletterForm />
+      </div>
 
-  <div class="container clear">
-    <div class="footer-feature frame-secondary">
-      <h2>Socials</h2>
-      <!-- Row 1: Social Links -->
-      <div class="footer-social">
-        <ul class="social-links">
-          {
-            footerLinks.social.map(({ name, href, icon }) => (
-              <a
-                href={href}
-                class="social-link"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={name}
-              >
-                <i class={`fa fa-${icon}`} />
-              </a>
-            ))
-          }
-        </ul>
+      <div class="footer-feature footer-feature--social frame-secondary">
+        <h2>Socials</h2>
+        <div class="footer-social">
+          <ul class="social-links">
+            {
+              footerLinks.social.map(({ name, href, icon }) => (
+                <a
+                  href={href}
+                  class="social-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={name}
+                >
+                  <i class={`fa fa-${icon}`} />
+                </a>
+              ))
+            }
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -50,7 +48,7 @@ const optimizedPlantie = await getImage({ src: plantieFooter, widths: [1600] });
   <!-- Row 3: Links (add clear after container so that its clear)-->
   <div class="container clear">
     <div class="footer-container column"></div>
-    <h2>Links</h2>
+    <h2 class="footer-links-heading">Links</h2>
     <div class="footer-links-row">
       <div class="footer-links-col">
         <ul class="link-list">

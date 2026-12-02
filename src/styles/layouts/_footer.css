@@ -68,16 +68,36 @@
   text-align: left;
 }
 
-.footer-feature {
+.footer-features {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   width: fit-content;
-  max-width: 100%;
+  max-width: min(100%, 42rem);
   margin-inline: auto;
+  gap: var(--spacing-clamp-base);
+}
+
+.footer-feature {
+  width: 100%;
   padding: var(--spacing-clamp-md);
   text-align: center;
 }
 
 .footer-feature h2 {
   margin-bottom: var(--spacing-clamp-md);
+}
+
+.footer-feature--social {
+  padding-block: calc(var(--spacing-clamp-md) * 1.5);
+}
+
+.footer-feature--social .footer-social {
+  padding-block: var(--spacing-clamp-xs);
+}
+
+.footer-links-heading {
+  color: var(--color-text-light);
 }
 
 /* Row 1: Social Links */

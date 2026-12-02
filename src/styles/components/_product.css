@@ -119,7 +119,7 @@
   background: transparent;
   color: var(--color-text-primary);
   font: inherit;
-  font-weight: bold;
+  font-weight: 400;
   text-align: center;
   appearance: textfield;
 }

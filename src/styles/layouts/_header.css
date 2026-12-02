@@ -98,7 +98,7 @@
 
 .nav-links .header-link {
   font-family: var(--font-secondary);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -132,6 +132,13 @@
   color: var(--color-text-secondary);
 }
 
+.cart-icon {
+  width: 1.2em;
+  height: 1.2em;
+  display: block;
+  flex-shrink: 0;
+}
+
 /* Highlight current page */
 .header-link.active {
   color: var(--color-text-light);
@@ -143,6 +150,10 @@
 /* So that the numbers next to cart don't slant for readability */
 #cart-icon-count {
   font-style: normal;
+  display: inline-block;
+  min-width: 2.2ch;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
 }
 
 .nav-toggle {

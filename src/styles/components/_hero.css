@@ -45,3 +45,11 @@
   color: var(--color-brand-secondary);
   text-shadow: 2px 2px 4px rgb(104 196 224 / 65%);
 }
+
+.home-content-section {
+  gap: var(--spacing-clamp-md);
+}
+
+.home-carousel-wrap {
+  width: 100%;
+}
