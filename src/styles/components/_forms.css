@@ -79,6 +79,6 @@
 @media (width <= 768px) {
   .newsletter-form {
     max-width: 100%;
-    padding: var(--spacing-clamp-sm);
+    padding: var(--spacing-clamp-sm) 0;
   }
 }

@@ -27,6 +27,7 @@
 }
 
 .carousel--peek .carousel-track {
+  position: relative;
   display: flex;
   gap: var(--spacing-clamp-sm);
   overflow-x: auto;
@@ -62,6 +63,8 @@
 }
 
 .carousel--peek .carousel-slide img {
+  height: auto;
+  aspect-ratio: 1;
   object-fit: cover;
 }
 
@@ -208,6 +211,11 @@
   opacity: 1;
 }
 
+.carousel-btn[hidden],
+.carousel-dots[hidden] {
+  display: none !important;
+}
+
 .carousel-prev {
   left: var(--spacing-clamp-sm);
 }
@@ -261,5 +269,9 @@
 @media (prefers-reduced-motion: reduce) {
   .carousel[data-status-pending]::after {
     animation: none;
+  }
+
+  .carousel--peek .carousel-track {
+    scroll-behavior: auto;
   }
 }

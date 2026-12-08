@@ -28,6 +28,13 @@ export const siteNavigation = {
       { name: "Privacy Policy", href: "/info/privacy" },
       { name: "Contact", href: "/info/contact" },
     ],
+    moreWaysToBuy: [
+      { name: "Digital downloads", href: "https://gumroad.com/vangular" },
+      {
+        name: "International prints",
+        href: "https://www.inprnt.com/gallery/vangular/",
+      },
+    ],
     social: [
       { name: "Etsy", href: "https://etsy.com/shop/vangular/", icon: "etsy" },
       {

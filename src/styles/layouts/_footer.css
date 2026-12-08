@@ -16,7 +16,7 @@
   }
 
   .footer-links-row {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     padding: var(--spacing-clamp-md) var(--spacing-clamp-sm);
     gap: var(--spacing-clamp-sm);
   }
@@ -65,6 +65,7 @@
 /* Footer links only — left-justify the link list */
 .footer-links-col .link-list {
   align-self: flex-start;
+  padding-top: 0;
   text-align: left;
 }
 
@@ -80,7 +81,7 @@
 
 .footer-feature {
   width: 100%;
-  padding: var(--spacing-clamp-md);
+  padding: var(--spacing-clamp-lg) var(--spacing-clamp-xl);
   text-align: center;
 }
 
@@ -98,6 +99,16 @@
 
 .footer-links-heading {
   color: var(--color-text-light);
+}
+
+.footer-col-heading {
+  align-self: flex-start;
+  margin: 0 0 var(--spacing-clamp-xs);
+  padding-inline: var(--spacing-clamp-md);
+  color: var(--color-text-light);
+  font-size: var(--font-size-clamp-sm);
+  letter-spacing: 0.06em;
+  text-align: left;
 }
 
 /* Row 1: Social Links */
@@ -167,10 +178,10 @@
   width: 100%;
 } */
 
-/* Row 3: Links (2-column grid) */
+/* Row 3: Links (3-column grid) */
 .footer-links-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--spacing-clamp-xs);
   width: 100%;
   padding: var(--spacing-clamp-xl);

@@ -13,14 +13,17 @@
 .button {
   font-family: var(--font-secondary);
   font-size: var(--font-size-clamp-base);
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.04em;
+  line-height: 1.2;
   text-transform: uppercase;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
   width: min(100%, var(--button-width));
   color: var(--color-brand-primary);
   border: 3px solid var(--color-brand-primary);
-  padding: var(--spacing-clamp-sm) var(--spacing-clamp-md);
+  padding: calc(var(--spacing-clamp-sm) + 0.35rem) var(--spacing-clamp-md);
   box-shadow:
     var(--gloss-highlight),
     1px 1px 0 0 var(--color-brand-primary),
@@ -64,7 +67,8 @@
   z-index: 1;
 }
 
-.button:hover {
+.button:hover,
+a.button:hover {
   transform: translate(-1px, -1px);
   box-shadow:
     var(--gloss-highlight),
@@ -75,9 +79,10 @@
     5px 5px 0 0 var(--color-brand-primary),
     6px 6px 0 0 var(--color-brand-primary);
   filter: saturate(1.05);
+  color: var(--color-brand-primary);
 
   .button-label {
-    font-weight: 700;
+    font-weight: 500;
   }
 }
 
@@ -116,12 +121,19 @@ a.button:focus-visible {
   color: var(--color-brand-primary);
 }
 
+.button-primary:hover {
+  background-color: rgb(255 225 240);
+  color: var(--color-brand-primary);
+}
+
 .button-secondary {
   background-color: var(--color-button-secondary);
+  color: var(--color-brand-primary);
 }
 
 .button-secondary:hover {
   background-color: rgb(213 214 255);
+  color: var(--color-brand-primary);
 }
 
 /* Near-link — the quietest action */
@@ -144,6 +156,7 @@ a.button:focus-visible {
   background-color: transparent;
   box-shadow: none;
   filter: none;
+  color: var(--color-brand-primary);
   opacity: 0.85;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -209,4 +222,23 @@ a.button:focus-visible {
 .button-group .button {
   margin-inline: 0;
   flex: 0 0 auto;
+}
+
+@media (width <= 768px) {
+  .button-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .product-actions .button-primary {
+    order: 1;
+  }
+
+  .product-actions .button-secondary {
+    order: 2;
+  }
+
+  .product-actions .button-tertiary {
+    order: 3;
+  }
 }

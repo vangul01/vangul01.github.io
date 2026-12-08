@@ -118,8 +118,19 @@ if (typeof document !== "undefined") {
     window.addEventListener("load", () => {
       navigator.serviceWorker
         .register("/sw.js")
-        .then(() => {
+        .then((registration) => {
           console.log("Service Worker registered!");
+          registration.update().catch(() => {});
+
+          const hadController = Boolean(navigator.serviceWorker.controller);
+          let refreshing = false;
+          navigator.serviceWorker.addEventListener("controllerchange", () => {
+            if (!hadController || refreshing) return;
+            if (sessionStorage.getItem("sw-refreshed") === "true") return;
+            refreshing = true;
+            sessionStorage.setItem("sw-refreshed", "true");
+            window.location.reload();
+          });
         })
         .catch((error) => {
           console.log("Service Worker registration failed:", error);

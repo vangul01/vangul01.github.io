@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 import { getAllProducts, getOptimizedImageUrl } from "../lib/sanity-client";
+import { siteNavigation } from "../config/navigation";
 import missingProductFallback from "../assets/images/web/missing-product-fallback.png";
 
 const products = await getAllProducts();
@@ -10,6 +11,7 @@ const pageTitle = "Shop | VANGULAR";
 const keywords = "art prints, digital art, paintings, shop, store";
 const description =
   "Shop original art, prints, and design goods by VANGULAR, made for lovers of color, curiosity, and the absurd.";
+const moreWaysToBuy = siteNavigation.footerLinks.moreWaysToBuy;
 ---
 
 <BaseLayout pageTitle={pageTitle} keywords={keywords} description={description}>
@@ -62,6 +64,26 @@ const description =
           </div>
         )
       }
+
+      <div class="container column flex-center frame-tertiary">
+        <h3>More ways to buy</h3>
+        <p>Looking for something different? You can also find VANGULAR here:</p>
+        <div class="button-group">
+          {
+            moreWaysToBuy.map(({ name, href }) => (
+              <a
+                href={href}
+                class="button button-secondary"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-umami-event="shop-more-ways"
+              >
+                <span class="button-label">{name}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
     </section>
   </main>
 </BaseLayout>

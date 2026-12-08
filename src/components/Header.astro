@@ -6,6 +6,9 @@ import { siteNavigation } from "../config/navigation";
 
 // Get the current path
 const currentPath = Astro.url.pathname;
+const normalizePath = (path: string) =>
+  path === "/" ? "/" : path.replace(/\/+$/, "");
+const isActive = (href: string) => normalizePath(currentPath) === normalizePath(href);
 const links = siteNavigation.headerLinks;
 ---
 
@@ -33,8 +36,8 @@ const links = siteNavigation.headerLinks;
           <li class="nav-item">
             <a
               href={href}
-              class={`header-link nav-link ${currentPath === href ? "active" : ""}`}
-              aria-current={currentPath === href ? "page" : undefined}
+              class={`header-link nav-link ${isActive(href) ? "active" : ""}`}
+              aria-current={isActive(href) ? "page" : undefined}
             >
               {name}
             </a>
@@ -46,9 +49,9 @@ const links = siteNavigation.headerLinks;
     <div class="nav-cart-container">
       <a
         href={links.cart[0].href}
-        class={`header-link ${currentPath === links.cart[0].href ? "active" : ""}`}
+        class={`header-link ${isActive(links.cart[0].href) ? "active" : ""}`}
         aria-label="Cart"
-        aria-current={currentPath === links.cart[0].href ? "page" : undefined}
+        aria-current={isActive(links.cart[0].href) ? "page" : undefined}
       >
         <svg
           class="cart-icon"

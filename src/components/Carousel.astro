@@ -54,6 +54,9 @@ const isPeek = variant === "peek";
                 <img
                   src={getOptimizedImageUrl(item.image, 600)}
                   alt={item.title || ""}
+                  width="600"
+                  height="600"
+                  decoding="async"
                   loading={i === 0 ? "eager" : "lazy"}
                   data-fallback={imageFallback || undefined}
                   data-img-fade
@@ -63,6 +66,9 @@ const isPeek = variant === "peek";
               <img
                 src={getOptimizedImageUrl(item.image, 600)}
                 alt={item.title || ""}
+                width="600"
+                height="600"
+                decoding="async"
                 loading={i === 0 ? "eager" : "lazy"}
                 data-fallback={imageFallback || undefined}
                 data-img-fade

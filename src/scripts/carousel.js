@@ -65,27 +65,24 @@ class PeekCarousel {
     this.el = el;
     this.track = el.querySelector(".carousel-track");
     this.dots = Array.from(el.querySelectorAll(".carousel-dot"));
-    this.realSlides = Array.from(
+    this.slides = Array.from(
       el.querySelectorAll(".carousel-slide:not([data-clone])"),
     );
+    this.prevBtn = el.querySelector(".carousel-prev");
+    this.nextBtn = el.querySelector(".carousel-next");
     this.current = 0;
     this.interval = parseInt(el.dataset.interval || "", 10) || 5000;
     this.autoplay = el.dataset.autoplay !== "false";
     this.reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    this.isJumping = false;
-    this.isProgrammatic = false;
     this.pointerActive = false;
+    this.hovered = false;
+    this.focused = false;
+    this.lastTrackWidth = 0;
 
-    if (!this.track || this.realSlides.length < 2) return;
+    if (!this.track || this.slides.length < 2) return;
 
-    this.setupInfinite();
-
-    el.querySelector(".carousel-prev")?.addEventListener("click", () =>
-      this.go(this.current - 1),
-    );
-    el.querySelector(".carousel-next")?.addEventListener("click", () =>
-      this.go(this.current + 1),
-    );
+    this.prevBtn?.addEventListener("click", () => this.go(this.current - 1));
+    this.nextBtn?.addEventListener("click", () => this.go(this.current + 1));
 
     this.dots.forEach((dot) => {
       const index = parseInt(dot.dataset.index || "", 10);
@@ -97,179 +94,168 @@ class PeekCarousel {
     this.track.addEventListener(
       "scroll",
       () => {
-        if (this.isJumping) return;
-        this.normalizeIfNeeded();
-        window.clearTimeout(this.scrollTimer);
-        this.scrollTimer = window.setTimeout(() => this.handleScrollEnd(), 120);
+        if (this.scrollFrame) return;
+        this.scrollFrame = requestAnimationFrame(() => {
+          this.scrollFrame = 0;
+          this.syncFromScroll();
+        });
       },
       { passive: true },
     );
 
-    this.track.addEventListener("scrollend", () => {
-      this.isProgrammatic = false;
-      this.handleScrollEnd();
-    });
-
     const setPointer = (value) => {
       this.pointerActive = value;
-      if (!value) this.handleScrollEnd();
+      if (value) this.stop();
+      else this.maybeStart();
     };
     this.track.addEventListener("pointerdown", () => setPointer(true));
     window.addEventListener("pointerup", () => setPointer(false));
+    window.addEventListener("pointercancel", () => setPointer(false));
     this.track.addEventListener("touchstart", () => setPointer(true), {
       passive: true,
     });
     window.addEventListener("touchend", () => setPointer(false), {
       passive: true,
     });
+    window.addEventListener("touchcancel", () => setPointer(false), {
+      passive: true,
+    });
 
-    el.addEventListener("mouseenter", () => this.stop());
-    el.addEventListener("mouseleave", () => this.start());
-    el.addEventListener("focusin", () => this.stop());
+    el.addEventListener("mouseenter", () => {
+      this.hovered = true;
+      this.stop();
+    });
+    el.addEventListener("mouseleave", () => {
+      this.hovered = false;
+      this.maybeStart();
+    });
+    el.addEventListener("focusin", () => {
+      this.focused = true;
+      this.stop();
+    });
     el.addEventListener("focusout", (event) => {
-      if (!el.contains(event.relatedTarget)) this.start();
+      if (!el.contains(event.relatedTarget)) {
+        this.focused = false;
+        this.maybeStart();
+      }
     });
-    el.addEventListener("touchstart", () => this.stop(), { passive: true });
-    el.addEventListener("touchend", () => this.start(), { passive: true });
 
-    this.jumpToReal(0, "auto");
-    this.start();
-  }
-
-  setupInfinite() {
-    this.realSlides = Array.from(
-      this.el.querySelectorAll(".carousel-slide:not([data-clone])"),
-    );
-    this.track
-      .querySelectorAll(".carousel-slide[data-clone]")
-      .forEach((n) => n.remove());
-    this.cloneCount = this.realSlides.length;
-    const makeClone = (slide, position) => {
-      const clone = slide.cloneNode(true);
-      clone.setAttribute("data-clone", position);
-      clone.setAttribute("aria-hidden", "true");
-      clone.querySelectorAll("a, button, input, [tabindex]").forEach((n) => {
-        n.setAttribute("tabindex", "-1");
-      });
-      return clone;
+    this.handleResize = () => {
+      const width = this.track.clientWidth;
+      if (Math.abs(width - this.lastTrackWidth) < 1) return;
+      this.lastTrackWidth = width;
+      this.syncLayout();
     };
-    this.realSlides
-      .slice(-this.cloneCount)
-      .map((slide) => makeClone(slide, "before"))
-      .forEach((clone) =>
-        this.track.insertBefore(clone, this.track.firstChild),
-      );
-    this.realSlides
-      .slice(0, this.cloneCount)
-      .map((slide) => makeClone(slide, "after"))
-      .forEach((clone) => this.track.appendChild(clone));
-    this.allSlides = Array.from(this.track.querySelectorAll(".carousel-slide"));
+    window.addEventListener("resize", this.handleResize);
+
+    this.syncLayout();
   }
 
-  getStep() {
-    if (this.allSlides.length < 2) return this.track.clientWidth;
-    const a = this.allSlides[this.cloneCount];
-    const b = this.allSlides[this.cloneCount + 1];
-    return b && a ? b.offsetLeft - a.offsetLeft : this.track.clientWidth;
+  maxScroll() {
+    return Math.max(0, this.track.scrollWidth - this.track.clientWidth);
   }
 
-  getRealIndexFromScroll() {
-    const step = this.getStep();
-    const realCount = this.realSlides.length;
-    if (!step || !realCount) return 0;
-    const raw = Math.round(this.track.scrollLeft / step) - this.cloneCount;
-    return ((raw % realCount) + realCount) % realCount;
+  canScroll() {
+    return this.maxScroll() > 1;
   }
 
-  jumpToReal(index, behavior = "auto") {
-    const step = this.getStep();
-    const realCount = this.realSlides.length;
-    this.current = ((index % realCount) + realCount) % realCount;
-    this.isJumping = true;
-    this.track.scrollTo({
-      left: step * (this.current + this.cloneCount),
-      behavior,
+  targetLeft(slide) {
+    return Math.min(slide.offsetLeft, this.maxScroll());
+  }
+
+  indexFromScroll() {
+    const max = this.maxScroll();
+    if (max <= 1) return 0;
+    if (this.track.scrollLeft >= max - 2) return this.slides.length - 1;
+
+    let nearest = 0;
+    let nearestDistance = Infinity;
+    this.slides.forEach((slide, i) => {
+      const distance = Math.abs(slide.offsetLeft - this.track.scrollLeft);
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearest = i;
+      }
     });
-    this.updateDots();
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        this.isJumping = false;
-      });
-    });
+    return nearest;
   }
 
   updateDots() {
     this.dots.forEach((dot, i) => {
-      dot.classList.toggle("active", i === this.current);
-      dot.setAttribute("aria-selected", String(i === this.current));
+      const active = i === this.current;
+      dot.classList.toggle("active", active);
+      dot.setAttribute("aria-selected", String(active));
     });
   }
 
-  normalizeIfNeeded() {
-    if (this.isJumping || this.isProgrammatic || this.pointerActive) return;
-    const step = this.getStep();
-    const realCount = this.realSlides.length;
-    if (!step || !realCount) return;
-
-    const raw = Math.round(this.track.scrollLeft / step) - this.cloneCount;
-    let shift = 0;
-    if (raw < 0) shift = realCount * step;
-    else if (raw >= realCount) shift = -realCount * step;
-    if (shift === 0) return;
-
-    const prevSnap = this.track.style.scrollSnapType;
-    const prevBehavior = this.track.style.scrollBehavior;
-    this.isJumping = true;
-    this.track.style.scrollSnapType = "none";
-    this.track.style.scrollBehavior = "auto";
-    this.track.scrollLeft += shift;
-    this.track.style.scrollSnapType = prevSnap;
-    this.track.style.scrollBehavior = prevBehavior;
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        this.isJumping = false;
-      });
-    });
-  }
-
-  handleScrollEnd() {
-    this.isProgrammatic = false;
-    this.normalizeIfNeeded();
-    this.current = this.getRealIndexFromScroll();
+  syncFromScroll() {
+    this.current = this.indexFromScroll();
     this.updateDots();
+  }
+
+  setControlsVisible(visible) {
+    [this.prevBtn, this.nextBtn].forEach((btn) => {
+      if (btn) btn.hidden = !visible;
+    });
+    const dots = this.el.querySelector(".carousel-dots");
+    if (dots) dots.hidden = !visible;
+  }
+
+  syncLayout() {
+    const enabled = this.canScroll();
+    this.setControlsVisible(enabled);
+    if (!enabled) {
+      this.stop();
+      this.track.scrollLeft = 0;
+      this.current = 0;
+      this.updateDots();
+      return;
+    }
+    this.syncFromScroll();
+    this.maybeStart();
   }
 
   go(index) {
-    const realCount = this.realSlides.length;
-    const next = ((index % realCount) + realCount) % realCount;
-    const delta = next - this.current;
-    const wrappedDelta =
-      Math.abs(delta) <= realCount / 2
-        ? delta
-        : delta > 0
-          ? delta - realCount
-          : delta + realCount;
-    const step = this.getStep();
-    const target = this.track.scrollLeft + step * wrappedDelta;
-    this.current = next;
-    this.updateDots();
-    this.isProgrammatic = !this.reduceMotion.matches;
-    window.clearTimeout(this.programmaticTimer);
+    if (!this.canScroll()) return;
+    const last = this.slides.length - 1;
+    const max = this.maxScroll();
+    let left;
+
+    if (index < 0) {
+      left = this.current === 0 ? max : this.targetLeft(this.slides[this.current - 1]);
+    } else if (index > last) {
+      left = this.current === last ? 0 : max;
+    } else {
+      left = this.targetLeft(this.slides[index]);
+    }
+
     this.track.scrollTo({
-      left: target,
+      left,
       behavior: this.reduceMotion.matches ? "auto" : "smooth",
     });
-    this.programmaticTimer = window.setTimeout(() => {
-      this.isProgrammatic = false;
-      this.handleScrollEnd();
-    }, 500);
+  }
+
+  maybeStart() {
+    if (this.pointerActive || this.hovered || this.focused) return;
+    this.start();
   }
 
   start() {
     this.stop();
-    if (!this.autoplay || this.reduceMotion.matches) return;
+    if (
+      !this.autoplay ||
+      this.reduceMotion.matches ||
+      !this.canScroll() ||
+      this.pointerActive ||
+      this.hovered ||
+      this.focused
+    ) {
+      return;
+    }
     this.timer = setInterval(() => {
-      if (!this.isJumping && !this.pointerActive) this.go(this.current + 1);
+      if (!this.pointerActive && !this.hovered && !this.focused && this.canScroll()) {
+        this.go(this.current + 1);
+      }
     }, this.interval);
   }
 

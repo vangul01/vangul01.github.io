@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   formatAmount,
   formatPrice,
@@ -14,6 +14,8 @@ import { trackEvent } from "../scripts/analytics.js";
 import { handleCheckout } from "../scripts/cart/checkout.js";
 import { getStripePrices } from "../lib/stripe-client.ts";
 import "../styles/global.css";
+
+const STATUS_TTL_MS = 15 * 60 * 1000;
 
 function statusNote(state) {
   if (state === "unavailable")
@@ -31,6 +33,13 @@ export default function CartIsland({
   const [statuses, setStatuses] = useState({});
   const [checking, setChecking] = useState(true);
   const [notice, setNotice] = useState("");
+  const cartRef = useRef(cart);
+  const lastCheckRef = useRef(0);
+  const hasStatusesRef = useRef(false);
+
+  useEffect(() => {
+    cartRef.current = cart;
+  }, [cart]);
 
   useEffect(() => {
     setCart(loadCart());
@@ -42,21 +51,36 @@ export default function CartIsland({
     return await getStripePrices(ids);
   }
 
+  const idsKey = useMemo(
+    () =>
+      [...new Set(cart.map((i) => i.productId).filter(Boolean))]
+        .sort()
+        .join(","),
+    [cart],
+  );
+
   useEffect(() => {
     let cancelled = false;
     async function run() {
-      if (!cart.length) {
+      const items = cartRef.current;
+      if (!idsKey) {
         setStatuses({});
         setChecking(false);
+        hasStatusesRef.current = false;
+        lastCheckRef.current = 0;
         return;
       }
-      setChecking(true);
+      if (!hasStatusesRef.current) setChecking(true);
       try {
-        const res = await fetchStatuses(cart);
-        if (!cancelled) setStatuses(res || {});
+        const res = await fetchStatuses(items);
+        if (!cancelled) {
+          setStatuses(res || {});
+          hasStatusesRef.current = true;
+          lastCheckRef.current = Date.now();
+        }
       } catch (err) {
         console.error("Cart status check failed:", err);
-        if (!cancelled) setStatuses({});
+        if (!cancelled && !hasStatusesRef.current) setStatuses({});
       } finally {
         if (!cancelled) setChecking(false);
       }
@@ -65,19 +89,27 @@ export default function CartIsland({
     return () => {
       cancelled = true;
     };
-  }, [cart]);
+  }, [idsKey]);
 
   useEffect(() => {
-    function onVisibilityChange() {
-      if (document.visibilityState !== "visible" || !cart.length) return;
-      fetchStatuses(cart)
-        .then((res) => setStatuses(res || {}))
-        .catch((err) => console.error("Cart status recheck failed:", err));
+    async function onVisibilityChange() {
+      if (document.visibilityState !== "visible") return;
+      const items = cartRef.current;
+      if (!items.length) return;
+      if (Date.now() - lastCheckRef.current < STATUS_TTL_MS) return;
+      try {
+        const res = await fetchStatuses(items);
+        setStatuses(res || {});
+        hasStatusesRef.current = true;
+        lastCheckRef.current = Date.now();
+      } catch (err) {
+        console.error("Cart status recheck failed:", err);
+      }
     }
     document.addEventListener("visibilitychange", onVisibilityChange);
     return () =>
       document.removeEventListener("visibilitychange", onVisibilityChange);
-  }, [cart]);
+  }, [idsKey]);
 
   function updateQuantity(idx, delta) {
     const newCart = [...cart];
@@ -251,20 +283,20 @@ export default function CartIsland({
         ))}
 
         <div className="all-products-total-price">
-          <p>Subtotal {formatPrice(finalPrice)}</p>
+          <p className="cart-subtotal">Subtotal {formatPrice(finalPrice)}</p>
           {displayNotice && <p className="disclaimer">{displayNotice}</p>}
           <p className="disclaimer">
             Taxes and shipping calculated at checkout
           </p>
         </div>
 
-        <div className="button-group">
-          <a href="/shop" className="button button-secondary">
+        <div className="button-group cart-actions">
+          <a href="/shop" className="button button-secondary cart-action-keep-shopping">
             <span className="button-label">Keep Shopping</span>
           </a>
 
           <button
-            className="button button-primary"
+            className="button button-primary cart-action-checkout"
             onClick={onCheckout}
             id="proceed-to-payment"
             disabled={

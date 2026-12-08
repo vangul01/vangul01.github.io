@@ -18,8 +18,8 @@
 
 @media (width <= 768px) {
   .container {
-    width: min(100% - 0.75rem, var(--container-width-max));
-    margin-block: var(--spacing-clamp-md);
+    width: min(100% - 0.5rem, var(--container-width-max));
+    margin-block: var(--spacing-clamp-sm);
     padding: var(--spacing-clamp-sm);
   }
 }
@@ -40,8 +40,8 @@
 
 @media (width <= 768px) {
   .section {
-    margin-block: var(--spacing-clamp-md);
-    padding: var(--spacing-clamp-sm);
+    margin-block: var(--spacing-clamp-sm);
+    padding: var(--spacing-clamp-sm) var(--spacing-clamp-xs);
   }
 }
 

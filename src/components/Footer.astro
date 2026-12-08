@@ -48,9 +48,9 @@ const optimizedPlantie = await getImage({ src: plantieFooter, widths: [1600] });
   <!-- Row 3: Links (add clear after container so that its clear)-->
   <div class="container clear">
     <div class="footer-container column"></div>
-    <h2 class="footer-links-heading">Links</h2>
     <div class="footer-links-row">
       <div class="footer-links-col">
+        <h3 class="footer-col-heading">Explore</h3>
         <ul class="link-list">
           {
             footerLinks.quickLinks.map(({ name, href }) => (
@@ -64,11 +64,31 @@ const optimizedPlantie = await getImage({ src: plantieFooter, widths: [1600] });
         </ul>
       </div>
       <div class="footer-links-col">
+        <h3 class="footer-col-heading">Help</h3>
         <ul class="link-list">
           {
             footerLinks.help.map(({ name, href }) => (
               <li>
                 <a href={href} class="footer-link">
+                  {name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h3 class="footer-col-heading">More ways to buy</h3>
+        <ul class="link-list">
+          {
+            footerLinks.moreWaysToBuy.map(({ name, href }) => (
+              <li>
+                <a
+                  href={href}
+                  class="footer-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {name}
                 </a>
               </li>

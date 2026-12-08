@@ -161,6 +161,7 @@
 @media (width <= 768px) {
   #product-page .product-layout {
     grid-template-columns: minmax(0, 1fr);
+    width: min(100% - 0.5rem, 80rem);
   }
 }
 
