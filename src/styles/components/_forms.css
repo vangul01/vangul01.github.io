@@ -78,7 +78,10 @@
   left: var(--spacing-clamp-sm);
   top: 50%;
   transform: translateY(-50%);
-  color: var(--color-text-secondary);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-clamp-sm);
+  font-family: var(--font-secondary);
+  letter-spacing: var(--letter-spacing-secondary);
   transition: all var(--transition-normal);
   pointer-events: none;
 }

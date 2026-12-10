@@ -175,7 +175,7 @@
 
 @media (width <= 768px) {
   .nav-links .header-link {
-    color: var(--color-text-muted);
+    color: var(--color-gray-400);
   }
 
   .nav-links .header-link:hover,

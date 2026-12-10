@@ -22,6 +22,10 @@
     margin-block: var(--spacing-clamp-sm);
     padding: var(--spacing-clamp-sm);
   }
+
+  .section > .container + .container {
+    margin-top: var(--spacing-clamp-md);
+  }
 }
 
 /* For containers that should have a clear background */
@@ -70,10 +74,15 @@
 /* ------------------------------------------------------------ */
 .grid-responsive {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--spacing-clamp-lg);
   align-items: center;
-  container-type: inline-size;
+}
+
+@media (width <= 812px) {
+  .grid-responsive {
+    grid-template-columns: 1fr;
+  }
 }
 
 .grid-responsive > .image-container {
@@ -88,9 +97,7 @@
   order: -1;
 }
 
-/* Matches the auto-fit collapse point (2 x 20rem min column + 1.5rem min gap),
-   so the reverse layout never swaps sides while still in two columns. */
-@container (max-width: 41.5rem) {
+@media (width <= 812px) {
   .reverse-layout > .image-container {
     order: -1;
   }

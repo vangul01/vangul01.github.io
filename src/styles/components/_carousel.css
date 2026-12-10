@@ -154,9 +154,19 @@
   top: 50%;
   transform: translateY(-50%);
   z-index: 2;
-  background: var(--color-brand-secondary);
+  background:
+    radial-gradient(
+      ellipse 80% 55% at 50% 0%,
+      rgb(255 255 255 / 38%) 0%,
+      rgb(255 255 255 / 0%) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgb(203 204 254 / 96%) 0%,
+      rgb(180 181 236 / 96%) 100%
+    );
   color: var(--color-brand-primary);
-  border: 2px solid rgb(253 204 255 / 45%);
+  border: 1px solid rgb(255 255 255 / 35%);
   width: 2.75rem;
   height: 2.75rem;
   border-radius: var(--border-radius-circle);
@@ -166,7 +176,12 @@
   justify-content: center;
   padding: 0;
   opacity: 0;
-  box-shadow: 0 4px 12px rgb(52 41 81 / 18%);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 45%),
+    inset 0 -2px 4px rgb(52 41 81 / 14%),
+    0 4px 12px rgb(52 41 81 / 18%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   transition:
     opacity var(--transition-fast),
     background var(--transition-fast),
@@ -188,8 +203,17 @@
 }
 
 .carousel-btn:hover {
-  background: rgb(253 204 255 / 92%);
-  box-shadow: 0 6px 16px rgb(52 41 81 / 22%);
+  background:
+    radial-gradient(
+      ellipse 80% 55% at 50% 0%,
+      rgb(255 255 255 / 40%) 0%,
+      rgb(255 255 255 / 0%) 100%
+    ),
+    linear-gradient(180deg, rgb(253 204 255 / 96%) 0%, rgb(244 186 226 / 96%) 100%);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 55%),
+    inset 0 -2px 4px rgb(52 41 81 / 10%),
+    0 6px 16px rgb(52 41 81 / 22%);
   transform: translateY(-50%) scale(1.04);
 }
 

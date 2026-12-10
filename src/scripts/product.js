@@ -134,6 +134,22 @@ export async function initProductPage() {
     if (feedback) feedback.textContent = message;
   }
 
+  function showToast(message) {
+    let toast = document.querySelector("[data-cart-toast]");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.className = "cart-toast";
+      toast.setAttribute("data-cart-toast", "");
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => toast.classList.remove("is-visible"), 1800);
+  }
+
   const productId = root.dataset.productId || priceElement.dataset.productId;
   if (!productId) {
     showUnavailableProduct(root, announce);

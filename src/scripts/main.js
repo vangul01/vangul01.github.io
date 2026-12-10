@@ -101,6 +101,19 @@ if (typeof document !== "undefined") {
         const feedback = document.querySelector("[data-product-feedback]");
         if (label) label.textContent = "Item Added!";
         if (feedback) feedback.textContent = `${quantity} added to cart.`;
+        const toast = document.querySelector("[data-cart-toast]") || (() => {
+          const el = document.createElement("div");
+          el.className = "cart-toast";
+          el.setAttribute("data-cart-toast", "");
+          el.setAttribute("role", "status");
+          el.setAttribute("aria-live", "polite");
+          document.body.appendChild(el);
+          return el;
+        })();
+        toast.textContent = `✦ Added to cart`;
+        toast.classList.add("is-visible");
+        clearTimeout(window.__cartToastTimer);
+        window.__cartToastTimer = setTimeout(() => toast.classList.remove("is-visible"), 1800);
         setTimeout(() => {
           if (label) label.textContent = "Add to Cart";
         }, 1000);

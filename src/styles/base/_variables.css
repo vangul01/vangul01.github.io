@@ -37,7 +37,7 @@
   --color-info: #8aaee0;
 
   /* Text Colors */
-  --color-text-primary: var(--color-dark);
+  --color-text-primary: var(--color-brand-primary);
   --color-text-secondary: var(--color-gray-600);
   --color-text-light: var(--color-light);
   --color-text-muted: var(--color-gray-500);

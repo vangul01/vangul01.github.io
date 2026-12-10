@@ -30,6 +30,7 @@ export default function CartIsland({
   checkoutDisabled = false,
 }) {
   const [cart, setCart] = useState([]);
+  const [loaded, setLoaded] = useState(false);
   const [statuses, setStatuses] = useState({});
   const [checking, setChecking] = useState(true);
   const [notice, setNotice] = useState("");
@@ -43,6 +44,7 @@ export default function CartIsland({
 
   useEffect(() => {
     setCart(loadCart());
+    setLoaded(true);
   }, []);
 
   async function fetchStatuses(items) {
@@ -187,13 +189,28 @@ export default function CartIsland({
     }
   }
 
+  if (!loaded) {
+    return (
+      <div className="container empty-cart" aria-busy="true">
+        <h4>Loading your cart...</h4>
+      </div>
+    );
+  }
+
   if (!cart.length) {
+    const emptyMessages = [
+      "Your cart is empty!",
+      "Your cart is feeling a little lonely ✦",
+      "Nothing here yet — your next treasure awaits ✦",
+    ];
+    const emptyMessage =
+      emptyMessages[Math.floor(Math.random() * emptyMessages.length)];
     return (
       <div className="container empty-cart">
-        <h4>Your cart is empty!</h4>
+        <h4>{emptyMessage}</h4>
         <div className="button-group">
           <a href="/shop" className="button button-primary">
-            Keep Shopping
+            <span className="button-label">Keep Shopping</span>
           </a>
         </div>
       </div>

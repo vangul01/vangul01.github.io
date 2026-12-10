@@ -21,32 +21,39 @@
 .faq-item summary::after {
   content: "+";
   font-size: var(--font-size-clamp-lg);
-  color: var(--color-brand-secondary);
-  transition: transform var(--transition-fast);
+  color: var(--color-gray-600);
+  transition:
+    transform var(--transition-fast),
+    color var(--transition-fast);
   line-height: 1;
 }
 
 .faq-item[open] summary::after {
   content: "−";
+  color: var(--color-brand-tertiary);
 }
 
 .faq-item summary h4 {
   text-align: left;
   font-size: var(--font-size-clamp-base);
   margin: 0;
+  color: var(--color-gray-600);
+  transition: color var(--transition-fast);
 }
 
-.faq-item summary:hover h4 {
-  color: var(--color-brand-secondary);
+.faq-item summary:hover h4,
+.faq-item summary:hover::after {
+  color: var(--color-brand-tertiary);
 }
 
 .faq-item[open] summary h4 {
-  color: var(--color-brand-secondary);
+  color: var(--color-gray-700);
 }
 
 .faq-item p {
   padding: 0 0 var(--spacing-clamp-xs) var(--spacing-clamp-md);
   margin: 0;
+  color: var(--color-gray-500);
 }
 
 .last-updated {
