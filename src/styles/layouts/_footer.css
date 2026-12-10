@@ -49,10 +49,6 @@
   /* background-color: white; */
 }
 
-/* .footer-newsletter h1 {
-  font-size: var(--font-size-clamp-lg);
-} */
-
 .link-list {
   padding: var(--spacing-clamp-md);
   text-align: center;
@@ -105,8 +101,8 @@
   align-self: flex-start;
   margin: 0 0 var(--spacing-clamp-xs);
   padding-inline: var(--spacing-clamp-md);
-  color: var(--color-text-light);
-  font-size: var(--font-size-clamp-sm);
+  color: var(--color-brand-tertiary);
+  font-size: var(--font-size-clamp-base);
   letter-spacing: 0.06em;
   text-align: left;
 }
@@ -168,15 +164,6 @@
   outline: 2px solid var(--color-brand-accent);
   outline-offset: 3px;
 }
-
-/* Row 2: Newsletter */
-
-/* .footer-newsletter {
-  text-align: center;
-  color: var(--color-brand-primary);
-  padding: var(--spacing-clamp-lg);
-  width: 100%;
-} */
 
 /* Row 3: Links (3-column grid) */
 .footer-links-row {

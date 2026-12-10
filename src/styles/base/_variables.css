@@ -6,7 +6,13 @@
 
 /* Primary Brand Colors - dark purple anchor + pastel holographic accents */
 :root {
-  color-scheme: light dark; /* Critical step to enable light-dark() */
+  color-scheme: light;
+
+  /* Breakpoint convention (CSS vars cannot be used in @media):
+     sm: <= 480px  (small phones)
+     md: <= 768px  (phones/tablets)
+     lg: <= 1024px (carousel/tablet layout)
+     nav desktop: >= 769px */
 
   /* Main brand colors */
   --color-brand-primary: rgb(52 41 81); /* dark purple anchor */
@@ -42,6 +48,8 @@
   --color-button-secondary: var(--color-brand-secondary);
   --color-button-tertiary: var(--color-brand-light);
   --color-button-hover: var(--color-brand-accent);
+  --button-primary-hover-background: rgb(255 204 224);
+  --button-secondary-hover-background: rgb(236 214 255);
 
   /* Element Background Colors */
   --color-header: rgb(52 41 81 / 14%);
@@ -98,6 +106,11 @@
   --font-secondary: "Jost", sans-serif;
   --letter-spacing-secondary: 0.015em;
   --line-height: 1.6;
+
+  /* Font Weights */
+  --font-weight-normal: 400;
+  --font-weight-bold: 500;
+  --font-weight-extrabold: 600;
 
   /* Font Sizes */
 

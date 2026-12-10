@@ -48,6 +48,8 @@ class FadeCarousel {
     });
 
     this.current = next;
+    const el = this.slides[0]?.closest(".carousel");
+    if (el) updateCounter(el, next + 1, this.slides.length);
   }
 
   start() {
@@ -186,6 +188,7 @@ class PeekCarousel {
       dot.classList.toggle("active", active);
       dot.setAttribute("aria-selected", String(active));
     });
+    updateCounter(this.el, this.current + 1, this.slides.length);
   }
 
   syncFromScroll() {
@@ -280,6 +283,13 @@ function rebuildDots(el, slides) {
   });
 }
 
+function updateCounter(el, current, total) {
+  const counter = el.querySelector("[data-carousel-current]");
+  if (counter) counter.textContent = String(current);
+  const label = el.querySelector(".carousel-counter");
+  if (label) label.setAttribute("aria-label", `Slide ${current} of ${total}`);
+}
+
 async function filterInactiveSlides(el) {
   const slides = Array.from(
     el.querySelectorAll(".carousel-slide[data-product-id]"),
@@ -320,13 +330,16 @@ async function filterInactiveSlides(el) {
   });
 
   if (remaining.length < 2) {
-    el.querySelectorAll(".carousel-btn, .carousel-dots").forEach((node) => {
-      node.remove();
-    });
+    el.querySelectorAll(".carousel-btn, .carousel-dots, .carousel-counter").forEach(
+      (node) => {
+        node.remove();
+      },
+    );
     return;
   }
 
   rebuildDots(el, remaining);
+  updateCounter(el, 1, remaining.length);
 }
 
 export async function initCarousels() {
@@ -341,6 +354,9 @@ export async function initCarousels() {
   }
 
   carousels.forEach((el) => {
+    const slides = Number(el.dataset.slides || 0);
+    el.dataset.manySlides = String(slides > 6);
+    updateCounter(el, 1, slides);
     if (el.dataset.carouselVariant === "peek") {
       new PeekCarousel(el);
       return;

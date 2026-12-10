@@ -4,7 +4,7 @@
 
 /* Standalone for JS resilience — used with .header-link.active and .thumbnail-button.active */
 .active {
-  font-weight: bold;
+  font-weight: var(--font-weight-extrabold);
   opacity: 1;
 }
 

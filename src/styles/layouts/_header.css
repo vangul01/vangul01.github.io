@@ -98,7 +98,7 @@
 
 .nav-links .header-link {
   font-family: var(--font-secondary);
-  font-weight: 500;
+  font-weight: var(--font-weight-bold);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -143,7 +143,7 @@
 .header-link.active {
   color: var(--color-text-light);
   font-style: normal;
-  font-weight: 700;
+  font-weight: var(--font-weight-extrabold);
   position: relative;
 }
 
@@ -171,6 +171,17 @@
 
 .nav-toggle:hover {
   color: var(--color-text-light);
+}
+
+@media (width <= 768px) {
+  .nav-links .header-link {
+    color: var(--color-text-muted);
+  }
+
+  .nav-links .header-link:hover,
+  .nav-links .header-link:focus-visible {
+    color: var(--color-text-light);
+  }
 }
 
 /* Smooth rotation */

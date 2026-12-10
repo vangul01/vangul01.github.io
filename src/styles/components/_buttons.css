@@ -13,7 +13,7 @@
 .button {
   font-family: var(--font-secondary);
   font-size: var(--font-size-clamp-base);
-  font-weight: 400;
+  font-weight: var(--font-weight-bold);
   letter-spacing: 0.04em;
   line-height: 1.2;
   text-transform: uppercase;
@@ -23,7 +23,7 @@
   width: min(100%, var(--button-width));
   color: var(--color-brand-primary);
   border: 3px solid var(--color-brand-primary);
-  padding: calc(var(--spacing-clamp-sm) + 0.35rem) var(--spacing-clamp-md);
+  padding: calc(var(--spacing-clamp-sm) + 0.45rem) var(--spacing-clamp-md);
   box-shadow:
     var(--gloss-highlight),
     1px 1px 0 0 var(--color-brand-primary),
@@ -82,7 +82,7 @@ a.button:hover {
   color: var(--color-brand-primary);
 
   .button-label {
-    font-weight: 500;
+    font-weight: var(--font-weight-extrabold);
   }
 }
 
@@ -122,7 +122,7 @@ a.button:focus-visible {
 }
 
 .button-primary:hover {
-  background-color: rgb(255 225 240);
+  background: var(--button-primary-hover-background);
   color: var(--color-brand-primary);
 }
 
@@ -132,7 +132,7 @@ a.button:focus-visible {
 }
 
 .button-secondary:hover {
-  background-color: rgb(213 214 255);
+  background: var(--button-secondary-hover-background);
   color: var(--color-brand-primary);
 }
 
@@ -177,7 +177,7 @@ a.button:focus-visible {
 
   .button-label {
     font-style: normal;
-    font-weight: 400;
+    font-weight: var(--font-weight-normal);
   }
 }
 
@@ -188,7 +188,7 @@ a.button:focus-visible {
 
   .button-label {
     font-style: normal;
-    font-weight: 400;
+    font-weight: var(--font-weight-normal);
   }
 }
 
@@ -224,10 +224,25 @@ a.button:focus-visible {
   flex: 0 0 auto;
 }
 
+@media (width >= 769px) {
+  .product-actions {
+    justify-content: flex-end;
+    padding-inline: 0;
+  }
+
+  .product-actions [data-back-link] {
+    margin-right: auto;
+  }
+}
+
 @media (width <= 768px) {
   .button-group {
     flex-direction: column;
-    align-items: stretch;
+    align-items: center;
+  }
+
+  .product-actions [data-back-link] {
+    margin-right: 0;
   }
 
   .product-actions .button-primary {

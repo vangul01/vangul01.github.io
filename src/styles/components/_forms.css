@@ -7,8 +7,8 @@
 }
 
 .newsletter-form {
-  max-width: 25rem; /* 400px */
-  width: 100%;
+  width: clamp(min(100%, 15.5rem), 100%, 23.4375rem);
+  max-width: 100%;
   margin: auto;
   padding: var(--spacing-clamp-lg);
   background-color: transparent;
@@ -18,11 +18,18 @@
   text-align: center;
 }
 
+@media (width >= 769px) {
+  .newsletter-form {
+    width: clamp(19.625rem, 45vw, 28rem);
+  }
+}
+
 .newsletter-form input {
   width: 100%;
   padding: var(--spacing-clamp-sm);
-  border: 1px solid var(--color-border-medium);
+  border: var(--border-secondary);
   font-size: var(--font-size-clamp-base);
+  color: var(--color-text-secondary);
   font-family: var(--font-secondary);
   letter-spacing: var(--letter-spacing-secondary);
   margin-bottom: var(--spacing-clamp-lg);
@@ -31,6 +38,7 @@
 .newsletter-form input::placeholder {
   font-family: inherit;
   color: var(--color-text-muted);
+  font-size: var(--font-size-clamp-sm);
 }
 
 #success-message {
@@ -50,6 +58,19 @@
 .form-field {
   position: relative;
   margin-bottom: var(--spacing-clamp-lg);
+}
+
+.form-field input {
+  font-size: var(--font-size-clamp-base);
+  color: var(--color-text-secondary);
+  font-family: var(--font-secondary);
+  letter-spacing: var(--letter-spacing-secondary);
+}
+
+.form-field input::placeholder {
+  font-family: inherit;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-clamp-sm);
 }
 
 .form-field label {
@@ -78,7 +99,6 @@
 
 @media (width <= 768px) {
   .newsletter-form {
-    max-width: 100%;
     padding: var(--spacing-clamp-sm) 0;
   }
 }

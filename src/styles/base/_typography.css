@@ -33,13 +33,6 @@ body {
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  body {
-    background-color: var(--color-brand-primary);
-    background-image: var(--bg-url-dark);
-  }
-}
-
 /* ------------------- Page Elements ------------------- */
 header {
   grid-row: 1;
@@ -59,12 +52,21 @@ footer {
 /* Ideal range for characters is 50ch-75ch. Margin setting centers text */
 p {
   font-size: var(--font-size-clamp-base);
+  font-weight: var(--font-weight-normal);
   overflow-wrap: break-word;
   text-wrap: pretty;
   max-width: var(--text-ratio);
 
   /* margin-inline: auto; */
   margin-block-end: var(--spacing-clamp-sm);
+}
+
+.text-caps {
+  font-family: var(--font-secondary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+
+  /* font-size: var(--font-size-clamp-sm); */
 }
 
 /* ------------------- Headings ------------------- */
@@ -115,7 +117,7 @@ h6 {
 
 /* ------------------- Links and Buttons ------------------- */
 a {
-  font-weight: 500;
+  font-weight: var(--font-weight-bold);
   transition: var(--transition-normal);
   cursor: pointer;
 }

@@ -237,11 +237,11 @@ export default function CartIsland({
                 />
               </a>
               <div className="cart-product-details">
-                <p className="cart-item-name">{item.name}</p>
+                <p className="cart-item-name text-caps">{item.name}</p>
                 <p className="cart-item-price">
                   {checking
                     ? "Checking availability..."
-                    : `${formatAmount(price)} per item`}
+                    : `${formatAmount(price)} each`}
                 </p>
                 {!checking && !purchasable && (
                   <p className="cart-item-note">{statusNote(status.state)}</p>
@@ -283,15 +283,22 @@ export default function CartIsland({
         ))}
 
         <div className="all-products-total-price">
-          <p className="cart-subtotal">Subtotal {formatPrice(finalPrice)}</p>
-          {displayNotice && <p className="disclaimer">{displayNotice}</p>}
-          <p className="disclaimer">
+          <p className="cart-subtotal text-caps">
+            Subtotal {formatPrice(finalPrice)}
+          </p>
+          {displayNotice && (
+            <p className="disclaimer text-caps">{displayNotice}</p>
+          )}
+          <p className="disclaimer text-caps">
             Taxes and shipping calculated at checkout
           </p>
         </div>
 
         <div className="button-group cart-actions">
-          <a href="/shop" className="button button-secondary cart-action-keep-shopping">
+          <a
+            href="/shop"
+            className="button button-secondary cart-action-keep-shopping"
+          >
             <span className="button-label">Keep Shopping</span>
           </a>
 

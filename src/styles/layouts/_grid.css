@@ -139,10 +139,11 @@ still get the same layout. */
   border: 1px solid rgb(203 204 254 / 55%);
   box-shadow: var(--gloss-highlight-soft);
   color: var(--color-brand-primary);
-  font-size: 0.8rem;
-  font-weight: 400;
+  font-family: var(--font-secondary);
+  font-size: var(--font-size-clamp-sm);
+  font-weight: var(--font-weight-normal);
   letter-spacing: 0.05em;
-  text-transform: lowercase;
+  text-transform: uppercase;
 }
 
 /* ----------------GALLERY / MERCH---------------- */

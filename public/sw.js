@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v5";
+const CACHE_VERSION = "v6";
 const CACHES = {
   pages: `pages-${CACHE_VERSION}`,
   assets: `assets-${CACHE_VERSION}`,

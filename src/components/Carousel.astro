@@ -108,6 +108,9 @@ const isPeek = variant === "peek";
               />
             ))}
           </div>
+          <p class="carousel-counter" aria-live="polite">
+            <span data-carousel-current>1</span> / {slides.length}
+          </p>
         </>
       )}
     </div>

@@ -235,18 +235,52 @@
   padding: var(--spacing-clamp-xs);
 }
 
+.carousel-counter {
+  display: none;
+  position: absolute;
+  bottom: var(--spacing-clamp-xs);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  padding: var(--spacing-clamp-xs);
+  color: var(--color-brand-primary);
+  font-family: var(--font-secondary);
+  font-size: var(--font-size-clamp-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.carousel[data-many-slides="true"] .carousel-dots {
+  display: none;
+}
+
+.carousel[data-many-slides="true"] .carousel-counter {
+  display: block;
+}
+
+@media (width <= 480px) {
+  .carousel-dots {
+    display: none;
+  }
+
+  .carousel-counter {
+    display: block;
+  }
+}
+
 .carousel-dot {
   width: 1.25rem;
   height: 1.25rem;
   border: none;
   background: transparent;
-  color: var(--color-brand-tertiary);
+  color: var(--color-gray-300);
   cursor: pointer;
   transition:
     color var(--transition-fast),
     transform var(--transition-fast);
   padding: 0;
-  font-size: 1rem;
+  font-size: var(--font-size-clamp-base);
   line-height: 1;
   display: inline-flex;
   align-items: center;

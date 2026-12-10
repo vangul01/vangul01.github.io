@@ -29,9 +29,9 @@ export const siteNavigation = {
       { name: "Contact", href: "/info/contact" },
     ],
     moreWaysToBuy: [
-      { name: "Digital downloads", href: "https://gumroad.com/vangular" },
+      { name: "Digital Downloads", href: "https://gumroad.com/vangular" },
       {
-        name: "International prints",
+        name: "International Prints",
         href: "https://www.inprnt.com/gallery/vangular/",
       },
     ],
