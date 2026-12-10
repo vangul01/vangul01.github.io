@@ -48,6 +48,13 @@
 
 .home-content-section {
   gap: var(--spacing-clamp-md);
+  padding-block: var(--spacing-clamp-xl);
+}
+
+@media (width <= 768px) {
+  .home-content-section {
+    padding-block: var(--spacing-clamp-lg);
+  }
 }
 
 .home-carousel-wrap {

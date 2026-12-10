@@ -179,7 +179,8 @@
   }
 
   .nav-links .header-link:hover,
-  .nav-links .header-link:focus-visible {
+  .nav-links .header-link:focus-visible,
+  .nav-links .header-link.active {
     color: var(--color-text-light);
   }
 }

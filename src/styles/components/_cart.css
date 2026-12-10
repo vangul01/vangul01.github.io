@@ -251,7 +251,7 @@
       rgb(244 186 226 / 96%) 100%
     );
   color: var(--color-brand-primary);
-  border: 1px solid rgb(255 255 255 / 40%);
+  border: 1px solid rgb(52 41 81 / 35%);
   box-shadow: var(--gloss-highlight-soft), var(--gloss-shadow-hover);
   font-family: var(--font-secondary);
   font-size: var(--font-size-clamp-sm);

@@ -271,7 +271,7 @@ export default function CartIsland({
                   className="quantity-btn"
                   aria-label="Decrease quantity"
                   onClick={() => updateQuantity(idx, -1)}
-                  disabled={!purchasable}
+                  disabled={!purchasable || item.quantity <= MIN_QUANTITY}
                 >
                   −
                 </button>

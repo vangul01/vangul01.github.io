@@ -22,7 +22,9 @@
     margin-block: var(--spacing-clamp-sm);
     padding: var(--spacing-clamp-sm);
   }
+}
 
+@media (width <= 812px) {
   .section > .container + .container {
     margin-top: var(--spacing-clamp-md);
   }

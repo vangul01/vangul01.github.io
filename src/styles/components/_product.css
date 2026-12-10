@@ -217,7 +217,15 @@
   display: inline-block;
   min-width: 8rem;
   min-height: 1.2em;
-  background: var(--color-skeleton);
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgb(203 204 254 / 24%) 0%,
+    rgb(253 204 255 / 32%) 50%,
+    rgb(203 204 254 / 24%) 100%
+  );
+  background-size: 200% 100%;
+  animation: shop-card-pulse 1.4s ease-in-out infinite;
 }
 
 .skeleton-button {

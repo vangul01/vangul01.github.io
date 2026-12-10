@@ -29,6 +29,7 @@ export const siteNavigation = {
       { name: "Contact", href: "/info/contact" },
     ],
     moreWaysToBuy: [
+      { name: "Etsy Shop", href: "https://etsy.com/shop/vangular/" },
       { name: "Digital Downloads", href: "https://gumroad.com/vangular" },
       {
         name: "International Prints",
